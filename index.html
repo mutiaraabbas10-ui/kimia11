@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Sains: Memahami Gerak Benda - IPA Kelas VII</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #3730A3;
+            --secondary: #F59E0B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg-gradient: linear-gradient(135deg, #E0F2FE 0%, #FEF3C7 100%);
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --radius: 20px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .screen {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HALAMAN PEMBUKA */
+        .welcome-container {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 12px;
+        }
+
+        .badge-kurikulum {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            font-weight: 800;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .main-title {
+            font-size: clamp(1.8rem, 4.2vw, 2.7rem);
+            color: var(--primary-dark);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .main-title span {
+            color: #EA580C;
+        }
+
+        .subtitle {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Panggung Animasi Benda Bergerak */
+        .animation-stage {
+            position: relative;
+            height: 135px;
+            background: linear-gradient(to bottom, #7DD3FC 0%, #BAE6FD 75%, #475569 75%, #334155 100%);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            border: 4px solid #FFFFFF;
+        }
+
+        .sky-clouds {
+            position: absolute;
+            top: 12px;
+            font-size: 1.8rem;
+            animation: cloudMove 18s linear infinite;
+        }
+
+        .road-line {
+            position: absolute;
+            bottom: 12px;
+            width: 200%;
+            border-bottom: 4px dashed #FACC15;
+            animation: roadScroll 2s linear infinite;
+        }
+
+        .moving-object {
+            position: absolute;
+            bottom: 26px;
+            font-size: 2.2rem;
+        }
+
+        .obj-ball {
+            animation: moveAcross 5s linear infinite, bounceBall 0.6s ease-in-out infinite alternate;
+        }
+
+        .obj-runner {
+            animation: moveAcross 8s linear infinite;
+            animation-delay: 1s;
+        }
+
+        .obj-bike {
+            animation: moveAcross 6.5s linear infinite;
+            animation-delay: 2.5s;
+        }
+
+        .obj-car {
+            font-size: 2.6rem;
+            bottom: 22px;
+            animation: moveAcross 4s linear infinite;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes moveAcross {
+            0% { left: -60px; }
+            100% { left: 105%; }
+        }
+
+        @keyframes bounceBall {
+            from { transform: translateY(0) rotate(0deg); }
+            to { transform: translateY(-28px) rotate(180deg); }
+        }
+
+        @keyframes roadScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50px); }
+        }
+
+        @keyframes cloudMove {
+            0% { left: -100px; }
+            100% { left: 105%; }
+        }
+
+        /* Form Login */
+        .login-card {
+            background: var(--card-bg);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: left;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #CBD5E1;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Tombol Besar Ramah Sentuhan Layar HP */
+        .btn-primary, .btn-secondary, .btn-back {
+            border: none;
+            border-radius: 14px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 52px;
+            padding: 12px 24px;
+            font-size: 1.05rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4F46E5, #6366F1);
+            color: #FFFFFF;
+            box-shadow: 0 6px 0 #312E81;
+        }
+
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #312E81;
+        }
+
+        .btn-large {
+            width: 100%;
+            font-size: 1.2rem;
+            min-height: 58px;
+        }
+
+        .btn-secondary {
+            background: #E2E8F0;
+            color: #334155;
+            box-shadow: 0 4px 0 #94A3B8;
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-back {
+            background: #FFFFFF;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        /* HEADER & DASHBOARD MENU */
+        .top-bar {
+            max-width: 1000px;
+            margin: 0 auto 24px auto;
+            background: #FFFFFF;
+            padding: 16px 22px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            font-size: 2rem;
+            background: #FEF3C7;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        .user-badge strong {
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .mission-progress {
+            min-width: 200px;
+            flex: 1;
+            max-width: 300px;
+        }
+
+        .progress-bar-bg {
+            height: 12px;
+            background: #E2E8F0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #10B981, #34D399);
+            transition: width 0.4s ease;
+        }
+
+        .menu-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .menu-card {
+            border: none;
+            border-radius: var(--radius);
+            padding: 24px 18px;
+            color: #FFFFFF;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .menu-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 4px;
+        }
+
+        .menu-card p {
+            font-size: 0.9rem;
+            opacity: 0.92;
+        }
+
+        .color-blue { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+        .color-purple { background: linear-gradient(135deg, #7C3AED, #8B5CF6); }
+        .color-orange { background: linear-gradient(135deg, #EA580C, #F97316); }
+        .color-red { background: linear-gradient(135deg, #DC2626, #EF4444); }
+        .color-teal { background: linear-gradient(135deg, #0D9488, #14B8A6); }
+        .color-green { background: linear-gradient(135deg, #059669, #10B981); }
+        .color-gold { background: linear-gradient(135deg, #D97706, #F59E0B); }
+        .color-pink { background: linear-gradient(135deg, #DB2777, #EC4899); }
+
+        /* KONTEN SUB-HALAMAN */
+        .content-wrapper {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .card-box {
+            background: #FFFFFF;
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .card-box h2 {
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+            font-size: 1.6rem;
+        }
+
+        .guide-list, .goal-list {
+            padding-left: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 1.05rem;
+        }
+
+        .cp-banner {
+            background: #EEF2FF;
+            border-left: 6px solid var(--primary);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        /* SISTEM MISI MATERI */
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .mission-item {
+            border: 3px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #F8FAFC;
+        }
+
+        .mission-item.unlocked {
+            border-color: #3B82F6;
+            background: #EFF6FF;
+        }
+
+        .mission-item.completed {
+            border-color: #10B981;
+            background: #ECFDF5;
+        }
+
+        .mission-item.locked {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .mission-status-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .mission-viewer {
+            margin-top: 20px;
+            border-top: 2px dashed #CBD5E1;
+            padding-top: 20px;
+        }
+
+        .illustration-box {
+            background: #F1F5F9;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 15px 0;
+            border: 2px solid #E2E8F0;
+        }
+
+        .mission-text {
+            font-size: 1.08rem;
+            margin-bottom: 16px;
+        }
+
+        .mission-text ul {
+            padding-left: 22px;
+            margin-top: 8px;
+        }
+
+        .mission-example {
+            background: #FEF3C7;
+            border-left: 5px solid #F59E0B;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .mission-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        /* VIDEO */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-note {
+            background: #F0FDF4;
+            padding: 14px;
+            border-radius: 12px;
+            border-left: 5px solid #10B981;
+        }
+
+        /* SIMULASI INTERAKTIF */
+        .sim-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            background: #F8FAFC;
+            padding: 18px;
+            border-radius: 16px;
+            margin: 16px 0;
+        }
+
+        .control-item label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .control-item input[type="range"] {
+            width: 100%;
+            height: 10px;
+            accent-color: var(--primary);
+        }
+
+        .control-item select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #CBD5E1;
+            font-family: inherit;
+        }
+
+        .sim-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .canvas-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 3px solid #334155;
+            background: #E0F2FE;
+        }
+
+        #simCanvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .sim-telemetry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .tele-card {
+            background: #F1F5F9;
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .tele-card span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .tele-card strong {
+            font-size: 1.4rem;
+            color: var(--text-main);
+        }
+
+        .highlight-blue { background: #DBEAFE; }
+        .highlight-orange { background: #FFEDD5; }
+
+        /* KUIS & EVALUASI */
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .score-pill, .timer-pill {
+            background: #FEF3C7;
+            color: #B45309;
+            font-weight: 800;
+            padding: 8px 16px;
+            border-radius: 50px;
+        }
+
+        .question-card {
+            background: #F8FAFC;
+            padding: 20px;
+            border-radius: 16px;
+            border: 2px solid #E2E8F0;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 12px 0 18px 0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 2px solid #CBD5E1;
+            background: #FFFFFF;
+            font-size: 1.05rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #EEF2FF;
+        }
+
+        .option-btn.selected {
+            border-color: var(--primary);
+            background: #DBEAFE;
+            font-weight: 700;
+        }
+
+        .option-btn.correct {
+            border-color: #10B981;
+            background: #D1FAE5;
+            color: #065F46;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong {
+            border-color: #EF4444;
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1rem;
+        }
+
+        .feedback-correct {
+            background: #D1FAE5;
+            border-left: 5px solid #10B981;
+            color: #065F46;
+        }
+
+        .feedback-wrong {
+            background: #FEE2E2;
+            border-left: 5px solid #EF4444;
+            color: #991B1B;
+        }
+
+        /* RAPOR HASIL BELAJAR */
+        .predicate-box {
+            text-align: center;
+            background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+            padding: 24px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+        }
+
+        .trophy-big {
+            font-size: 3.5rem;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+        }
+
+        .rep-item {
+            background: #F8FAFC;
+            padding: 16px;
+            border-radius: 14px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .rep-item span {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .rep-item strong {
+            font-size: 1.2rem;
+        }
+
+        .big-score {
+            font-size: 1.8rem !important;
+            color: var(--primary);
+        }
+
+        .text-green strong { color: #059669; }
+        .text-red strong { color: #DC2626; }
+
+        .sync-status {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .sync-loading { background: #FEF3C7; color: #92400E; }
+        .sync-success { background: #D1FAE5; color: #065F46; }
+        .sync-error { background: #FEE2E2; color: #991B1B; }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .card-box {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HALAMAN 1: PEMBUKA -->
+    <section id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="badge-kurikulum">IPA Kelas VII • Kurikulum Merdeka</div>
+            <h1 class="main-title">PETUALANGAN SAINS:<br><span>MEMAHAMI GERAK BENDA</span></h1>
+            <p class="subtitle">Selesaikan setiap misi sains, lakukan eksperimen virtual, dan jadilah Master Kinematika!</p>
+
+            <!-- Ilustrasi Animasi Benda Bergerak -->
+            <div class="animation-stage" aria-label="Animasi benda bergerak: bola, pelari, sepeda, dan mobil">
+                <div class="sky-clouds">☁️ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ☁️</div>
+                <div class="moving-object obj-ball">⚽</div>
+                <div class="moving-object obj-runner">🏃‍♂️</div>
+                <div class="moving-object obj-bike">🚴‍♀️</div>
+                <div class="moving-object obj-car">🚗</div>
+                <div class="road-line"></div>
+            </div>
+
+            <!-- Form Identitas Peserta Didik -->
+            <form id="login-form" class="login-card">
+                <div class="input-group">
+                    <label for="student-name">Nama Lengkap Peserta Didik</label>
+                    <input type="text" id="student-name" placeholder="Ketik nama lengkapmu..." required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label for="student-class">Kelas</label>
+                    <select id="student-class" required>
+                        <option value="" disabled selected>-- Pilih Kelas --</option>
+                        <option value="VII-A">VII-A</option>
+                        <option value="VII-B">VII-B</option>
+                        <option value="VII-C">VII-C</option>
+                        <option value="VII-D">VII-D</option>
+                        <option value="VII-E">VII-E</option>
+                        <option value="VII-F">VII-F</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary btn-large">
+                    🚀 MULAI BELAJAR
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- HALAMAN 2: APLIKASI UTAMA & MENU NAVIGASI -->
+    <section id="main-app" class="screen">
+        <header class="top-bar">
+            <div class="user-badge">
+                <span class="avatar">🧑‍🔬</span>
+                <div>
+                    <strong id="display-name">Nama Siswa</strong>
+                    <small id="display-class">Kelas VII</small>
+                </div>
+            </div>
+            <div class="mission-progress">
+                <span>Progres Misi Materi: <strong id="progress-text">0/6</strong></span>
+                <div class="progress-bar-bg">
+                    <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MENU UTAMA -->
+        <nav class="menu-grid" id="main-menu-grid">
+            <button class="menu-card color-blue" onclick="openSection('petunjuk')">
+                <span class="menu-icon">🧭</span>
+                <h3>Petunjuk</h3>
+                <p>Panduan petualangan sains</p>
+            </button>
+            <button class="menu-card color-purple" onclick="openSection('tujuan')">
+                <span class="menu-icon">🎯</span>
+                <h3>Tujuan Belajar</h3>
+                <p>Target kompetensi Kurikulum Merdeka</p>
+            </button>
+            <button class="menu-card color-orange" onclick="openSection('materi')">
+                <span class="menu-icon">🗺️</span>
+                <h3>Materi Belajar</h3>
+                <p>6 misi konsep gerak benda</p>
+            </button>
+            <button class="menu-card color-red" onclick="openSection('video')">
+                <span class="menu-icon">🎬</span>
+                <h3>Video Belajar</h3>
+                <p>Tayangan visual fenomena gerak</p>
+            </button>
+            <button class="menu-card color-teal" onclick="openSection('simulasi')">
+                <span class="menu-icon">🏎️</span>
+                <h3>Simulasi Interaktif</h3>
+                <p>Eksperimen mobil & lintasan</p>
+            </button>
+            <button class="menu-card color-green" onclick="openSection('latihan')">
+                <span class="menu-icon">🧩</span>
+                <h3>Latihan Soal</h3>
+                <p>10 soal + pembahasan langsung</p>
+            </button>
+            <button class="menu-card color-gold" onclick="openSection('evaluasi')">
+                <span class="menu-icon">🏆</span>
+                <h3>Evaluasi Akhir</h3>
+                <p>10 soal ujian & kirim nilai</p>
+            </button>
+            <button class="menu-card color-pink" onclick="openSection('hasil')">
+                <span class="menu-icon">📊</span>
+                <h3>Hasil Belajar</h3>
+                <p>Rapor nilai & umpan balik</p>
+            </button>
+        </nav>
+
+        <!-- KONTEN SUB-HALAMAN -->
+        <main class="content-wrapper">
+            <button id="btn-back-menu" class="btn-back hidden" onclick="backToMenu()">
+                ⬅️ Kembali ke Menu Utama
+            </button>
+
+            <!-- 1. PETUNJUK PENGGUNAAN -->
+            <div id="sec-petunjuk" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🧭 Petunjuk Penggunaan Media</h2>
+                    <ul class="guide-list">
+                        <li><strong>1. Pahami Tujuan:</strong> Buka menu <em>Tujuan Belajar</em> untuk mengetahui target yang akan kamu capai.</li>
+                        <li><strong>2. Taklukkan Misi Materi:</strong> Terdapat 6 misi materi berurutan. Selesaikan Misi 1 terlebih dahulu untuk membuka kunci Misi 2, dan seterusnya hingga Misi 6.</li>
+                        <li><strong>3. Tonton & Eksplorasi:</strong> Simak <em>Video Belajar</em> dan lakukan percobaan mandiri pada <em>Simulasi Interaktif</em> untuk membandingkan jarak dengan perpindahan.</li>
+                        <li><strong>4. Uji Kemampuan di Latihan Soal:</strong> Kerjakan 10 soal latihan. Setiap jawaban langsung memberikan pembahasan agar kamu paham letak kesalahannya.</li>
+                        <li><strong>5. Selesaikan Evaluasi Akhir:</strong> Kerjakan 10 soal evaluasi hingga selesai. Hasil nilaimu akan otomatis tersimpan di Google Spreadsheet Guru dan tampil pada menu <em>Hasil Belajar</em>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 2. TUJUAN PEMBELAJARAN -->
+            <div id="sec-tujuan" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🎯 Capaian & Tujuan Pembelajaran</h2>
+                    <div class="cp-banner">
+                        <strong>Capaian Pembelajaran (IPA Fase D - Kelas VII):</strong><br>
+                        Peserta didik mampu memahami konsep gerak benda serta penerapannya dalam kehidupan sehari-hari.
+                    </div>
+                    <h3>Tujuan Pembelajaran:</h3>
+                    <ol class="goal-list">
+                        <li>Peserta didik mampu menjelaskan pengertian gerak benda.</li>
+                        <li>Peserta didik mampu memahami konsep titik acuan dan kedudukan benda.</li>
+                        <li>Peserta didik mampu membedakan jarak dan perpindahan.</li>
+                        <li>Peserta didik mampu memahami kelajuan dan kecepatan.</li>
+                        <li>Peserta didik mampu mengidentifikasi berbagai jenis gerak dalam kehidupan sehari-hari.</li>
+                        <li>Peserta didik mampu menyelesaikan permasalahan sederhana tentang gerak benda.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- 3. MATERI PEMBELAJARAN (SISTEM MISI TERKUNCI) -->
+            <div id="sec-materi" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🗺️ Peta Misi Materi Gerak Benda</h2>
+                    <p class="hint-text">Selesaikan setiap misi untuk membuka gembok misi berikutnya!</p>
+                    
+                    <div id="mission-selector" class="mission-grid"></div>
+
+                    <div id="mission-viewer" class="mission-viewer hidden">
+                        <div class="mission-header">
+                            <span id="mission-badge" class="badge-kurikulum">Misi 1</span>
+                            <h3 id="mission-title">Judul Materi</h3>
+                        </div>
+                        <div id="mission-illustration" class="illustration-box"></div>
+                        <div id="mission-body" class="mission-text"></div>
+                        <div class="mission-example">
+                            <strong>💡 Contoh Kehidupan Sehari-hari:</strong>
+                            <p id="mission-example-text"></p>
+                        </div>
+                        <div class="mission-actions">
+                            <button class="btn-secondary" onclick="closeMissionViewer()">⬅️ Peta Misi</button>
+                            <button id="btn-complete-mission" class="btn-primary" onclick="completeCurrentMission()">
+                                ✅ Selesaikan Misi & Buka Berikutnya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. VIDEO PEMBELAJARAN -->
+            <div id="sec-video" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🎬 Video Pembelajaran Gerak Benda</h2>
+                    <p>Simak penjelasan visual mengenai konsep gerak lurus, jarak, perpindahan, kelajuan, dan kecepatan:</p>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/videoseries?list=PL861E1969A4F94F64" title="Video Pembelajaran IPA Gerak Benda" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-note">
+                        <strong>Tips Pengamatan:</strong> Amati bagaimana titik acuan menentukan apakah seseorang yang berada di dalam kendaraan dianggap bergerak atau diam.
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. SIMULASI INTERAKTIF -->
+            <div id="sec-simulasi" class="sub-section hidden">
+                <div class="card-box">
+                    <h2>🏎️ Simulasi Interaktif Gerak Mobil</h2>
+                    <p>Atur kecepatan, waktu perjalanan, dan mode lintasan untuk mengamati perubahan posisi serta membandingkan <strong>Jarak Tempuh</strong> dengan <strong>Perpindahan</strong>!</p>
+
+                    <div class="sim-controls">
+                        <div class="control-item">
+                            <label for="sim-speed">Kecepatan Mobil: <span id="val-speed">10</span> m/s</label>
+                            <input type="range" id="sim-speed" min="2" max="25" value="10" oninput="updateSimLabels()">
+                        </div>
+                        <div class="control-item">
+                            <label for="sim-time">Waktu Perjalanan: <span id="val-time">5</span> detik</label>
+                            <input type="range" id="sim-time" min="1" max="10" value="5" oninput="updateSimLabels()">
+                        </div>
+                        <div class="control-item">
+                            <label for="sim-mode">Pola Gerak Lintasan:</label>
+                            <select id="sim-mode">
+                                <option value="lurus">Gerak Lurus Searah (+)</option>
+                                <option value="bolak-balik">Maju Lalu Mundur (Uji Perpindahan)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="sim-buttons">
+                        <button id="btn-sim-start" class="btn-primary" onclick="startSimulation()">▶️ Jalankan Mobil</button>
+                        <button class="btn-secondary" onclick="resetSimulation()">🔄 Reset Lintasan</button>
+                    </div>
+
+                    <div class="canvas-wrapper">
+                        <canvas id="simCanvas" width="800" height="220"></canvas>
+                    </div>
+
+                    <div class="sim-telemetry">
+                        <div class="tele-card">
+                            <span>Posisi Awal (X₀)</span>
+                            <strong id="tele-x0">0.0 m</strong>
+                        </div>
+                        <div class="tele-card">
+                            <span>Posisi Sekarang (Xₜ)</span>
+                            <strong id="tele-xt">0.0 m</strong>
+                        </div>
+                        <div class="tele-card highlight-blue">
+                            <span>Total Jarak Tempuh</span>
+                            <strong id="tele-distance">0.0 m</strong>
+                        </div>
+                        <div class="tele-card highlight-orange">
+                            <span>Perpindahan (ΔX)</span>
+                            <strong id="tele-displacement">0.0 m</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. LATIHAN SOAL -->
+            <div id="sec-latihan" class="sub-section hidden">
+                <div class="card-box">
+                    <div class="quiz-top-bar">
+                        <h2>🧩 Latihan Soal Interaktif</h2>
+                        <div class="score-pill">Skor Latihan: <span id="practice-score">0</span></div>
+                    </div>
+                    <div id="practice-container"></div>
+                </div>
+            </div>
+
+            <!-- 7. EVALUASI AKHIR -->
+            <div id="sec-evaluasi" class="sub-section hidden">
+                <div class="card-box">
+                    <div class="quiz-top-bar">
+                        <h2>🏆 Evaluasi Akhir</h2>
+                        <div class="timer-pill">⏱️ Waktu: <span id="eval-timer">00:00</span></div>
+                    </div>
+                    <div id="eval-intro">
+                        <p>Evaluasi terdiri dari 10 soal pilihan ganda dengan tingkat kesulitan <strong>Mudah</strong>, <strong>Sedang</strong>, dan <strong>Menantang</strong>. Setelah selesai, nilai akan otomatis dikirim ke buku nilai Guru.</p>
+                        <br>
+                        <button class="btn-primary btn-large" onclick="startEvaluation()">🚀 Mulai Kerjakan Evaluasi</button>
+                    </div>
+                    <div id="eval-container" class="hidden"></div>
+                </div>
+            </div>
+
+            <!-- 8. FITUR HASIL BELAJAR -->
+            <div id="sec-hasil" class="sub-section hidden">
+                <div class="card-box report-card">
+                    <h2>📊 Laporan Hasil Belajar</h2>
+                    <div id="report-empty" class="empty-state">
+                        <p>Kamu belum mengerjakan <strong>Evaluasi Akhir</strong>. Selesaikan evaluasi terlebih dahulu untuk melihat nilai, predikat, dan umpan balik belajarmu!</p>
+                        <br>
+                        <button class="btn-primary" onclick="openSection('evaluasi')">🏆 Buka Evaluasi Akhir</button>
+                    </div>
+
+                    <div id="report-content" class="hidden">
+                        <div class="predicate-box">
+                            <span class="trophy-big">🏅</span>
+                            <h3 id="rep-predicate">SANGAT BAIK</h3>
+                            <p id="rep-feedback">Umpan balik hasil belajar akan muncul di sini.</p>
+                        </div>
+
+                        <div class="report-grid">
+                            <div class="rep-item"><span>Nama Peserta Didik</span><strong id="rep-name">-</strong></div>
+                            <div class="rep-item"><span>Kelas</span><strong id="rep-class">-</strong></div>
+                            <div class="rep-item"><span>Nilai Evaluasi</span><strong id="rep-score" class="big-score">0</strong></div>
+                            <div class="rep-item"><span>Waktu Pengerjaan</span><strong id="rep-duration">-</strong></div>
+                            <div class="rep-item text-green"><span>Jumlah Jawaban Benar</span><strong id="rep-correct">0</strong></div>
+                            <div class="rep-item text-red"><span>Jumlah Jawaban Salah</span><strong id="rep-wrong">0</strong></div>
+                        </div>
+
+                        <div id="sync-status-box" class="sync-status"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <script>
+        // =========================================================================
+        // KONFIGURASI URL GOOGLE APPS SCRIPT
+        // Tempelkan URL Web App (/exec) dari Google Apps Script Anda di bawah ini
+        // jika file ini di-hosting di Netlify/GitHub Pages:
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = "PASTE_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DISINI";
+
+        // STATE PESERTA DIDIK
+        let studentData = {
+            name: "",
+            className: "",
+            unlockedMission: 1,
+            completedMissions: []
+        };
+
+        // =========================================================================
+        // 1. DATA 6 MISI MATERI PEMBELAJARAN (KURIKULUM MERDEKA - KELAS VII)
+        // =========================================================================
+        const missionsData = [
+            {
+                id: 1,
+                title: "Misi 1: Pengertian Gerak Benda",
+                illustration: "🚌 💨 🌳 🧍‍♂️",
+                content: `
+                    <p>Dalam ilmu IPA, suatu benda dikatakan <strong>bergerak</strong> apabila mengalami perubahan posisi (kedudukan) terhadap suatu titik acuan tertentu dalam selang waktu tertentu.</p>
+                    <p>Gerak bersifat <strong>relatif</strong>, artinya sebuah benda dapat dikatakan bergerak terhadap benda A, tetapi diam terhadap benda B.</p>
+                `,
+                example: "Saat kamu naik bus yang melaju di jalan raya, kamu dikatakan <strong>bergerak</strong> terhadap pohon di pinggir jalan, tetapi kamu dikatakan <strong>diam</strong> terhadap kursi tempat kamu duduk."
+            },
+            {
+                id: 2,
+                title: "Misi 2: Titik Acuan",
+                illustration: "🏠 ⬅️--- 15 meter ---➡️ 🚴‍♀️",
+                content: `
+                    <p><strong>Titik acuan</strong> adalah suatu titik atau benda yang dianggap diam dan dijadikan patokan untuk menentukan apakah benda lain bergerak atau tidak.</p>
+                    <p>Tanpa menetapkan titik acuan terlebih dahulu, kita tidak dapat menentukan apakah suatu benda sedang bergerak atau diam.</p>
+                `,
+                example: "Gerbang sekolah dijadikan titik acuan. Jika jarakmu dari gerbang sekolah terus bertambah setiap detik, artinya kamu sedang bergerak menjauhi sekolah."
+            },
+            {
+                id: 3,
+                title: "Misi 3: Kedudukan Benda",
+                illustration: "⬅️ (-3m) --- (-2m) --- (-1m) --- [0m] --- (+1m) --- (+2m) --- (+3m) ➡️",
+                content: `
+                    <p><strong>Kedudukan (posisi)</strong> adalah letak suatu benda pada waktu tertentu terhadap titik acuan. Kedudukan dinyatakan dengan nilai jarak dan arah (tanda positif <strong>+</strong> untuk arah kanan/utara dan tanda negatif <strong>-</strong> untuk arah kiri/selatan).</p>
+                `,
+                example: "Jika tiang bendera ditetapkan sebagai titik 0 meter, siswa yang berdiri 4 meter di sebelah kanan tiang memiliki kedudukan +4 m, sedangkan siswa yang berdiri 3 meter di sebelah kiri berkedudukan -3 m."
+            },
+            {
+                id: 4,
+                title: "Misi 4: Jarak dan Perpindahan",
+                illustration: "A ════ 100 m ════▶ B (Maju) lalu ◀══ 40 m ══ C (Mundur)",
+                content: `
+                    <ul>
+                        <li><strong>Jarak:</strong> Panjang seluruh lintasan yang ditempuh benda tanpa mempedulikan arah (Besaran Skalar). Nilainya selalu positif.</li>
+                        <li><strong>Perpindahan:</strong> Perubahan posisi akhir dikurangi posisi awal benda dengan memperhatikan arah gerak (Besaran Vektor).</li>
+                    </ul>
+                `,
+                example: "Kamu berjalan ke timur sejauh 100 m, lalu berbalik arah ke barat sejauh 40 m. Maka <strong>Jarak</strong> = 100 + 40 = 140 m. Sedangkan <strong>Perpindahan</strong> = 100 - 40 = 60 m ke arah timur."
+            },
+            {
+                id: 5,
+                title: "Misi 5: Kelajuan dan Kecepatan",
+                illustration: "⏱️ v = s / t  (Satuan SI: m/s)",
+                content: `
+                    <ul>
+                        <li><strong>Kelajuan:</strong> Seberapa cepat benda menempuh jarak tertentu (Kelajuan = Jarak ÷ Waktu). Diukur menggunakan alat bernama <em>Speedometer</em>.</li>
+                        <li><strong>Kecepatan:</strong> Perpindahan benda tiap satuan waktu dengan menyertakan arah geraknya (Kecepatan = Perpindahan ÷ Waktu).</li>
+                    </ul>
+                `,
+                example: "Sebuah sepeda menempuh jarak 60 meter dalam waktu 12 sekon ke arah utara. Kelajuannya adalah 60 ÷ 12 = 5 m/s, sedangkan kecepatannya adalah 5 m/s ke utara."
+            },
+            {
+                id: 6,
+                title: "Misi 6: Gerak Lurus & Jenis Gerak Lainnya",
+                illustration: "🚄 Gerak Lurus  |  🎡 Gerak Melingkar  |  🏀 Gerak Parabola",
+                content: `
+                    <p>Berdasarkan bentuk lintasannya, gerak benda dikelompokkan menjadi:</p>
+                    <ul>
+                        <li><strong>Gerak Lurus:</strong> Benda bergerak pada lintasan lurus. Terbagi atas <strong>GLB</strong> (kecepatan tetap) dan <strong>GLBB</strong> (kecepatan berubah secara beraturan).</li>
+                        <li><strong>Gerak Melingkar:</strong> Lintasan berbentuk lingkaran (contoh: jarum jam dinding, bianglala).</li>
+                        <li><strong>Gerak Parabola:</strong> Lintasan melengkung (contoh: bola basket yang dilempar menuju ring).</li>
+                    </ul>
+                `,
+                example: "Buah kelapa yang jatuh bebas dari tangkainya mengalami <strong>Gerak Lurus Berubah Beraturan (GLBB) dipercepat</strong> karena pengaruh gaya gravitasi bumi."
+            }
+        ];
+
+        // =========================================================================
+        // 2. DATA 10 SOAL LATIHAN (UMPAN BALIK LANGSUNG)
+        // =========================================================================
+        const practiceQuestions = [
+            {
+                q: "1. Kapan suatu benda dikatakan bergerak menurut konsep IPA?",
+                options: [
+                    "Apabila benda tersebut memiliki mesin atau roda",
+                    "Apabila kedudukan benda berubah terhadap titik acuan",
+                    "Apabila benda berpindah dari tempat terang ke gelap",
+                    "Apabila benda memiliki massa yang ringan"
+                ],
+                answer: 1,
+                explanation: "Benda dikatakan bergerak apabila mengalami perubahan kedudukan (posisi) terhadap suatu titik acuan."
+            },
+            {
+                q: "2. Rani duduk di dalam kereta api yang sedang melaju meninggalkan stasiun. Pernyataan yang tepat adalah...",
+                options: [
+                    "Rani bergerak terhadap kursi kereta",
+                    "Rani diam terhadap tiang listrik di pinggir rel",
+                    "Rani bergerak terhadap stasiun, tetapi diam terhadap kursi kereta",
+                    "Kereta api diam terhadap stasiun"
+                ],
+                answer: 2,
+                explanation: "Gerak bersifat relatif. Posisi Rani berubah terhadap stasiun (bergerak), namun tidak berubah terhadap kursinya (diam)."
+            },
+            {
+                q: "3. Benda yang dianggap diam dan dijadikan patokan untuk mengamati gerak benda lain disebut...",
+                options: ["Lintasan gerak", "Titik acuan", "Percepatan", "Kelajuan rata-rata"],
+                answer: 1,
+                explanation: "Titik acuan adalah benda atau titik patokan awal untuk menentukan apakah benda lain mengalami perubahan posisi."
+            },
+            {
+                q: "4. Panjang seluruh lintasan yang ditempuh oleh suatu benda tanpa memperhatikan arah disebut...",
+                options: ["Perpindahan", "Kecepatan", "Jarak", "Kedudukan"],
+                answer: 2,
+                explanation: "Jarak menghitung seluruh panjang lintasan yang dilewati benda tanpa mempedulikan arah geraknya."
+            },
+            {
+                q: "5. Seekor kucing berlari ke kanan sejauh 8 meter, lalu berbalik ke kiri sejauh 3 meter. Berapakah perpindahan kucing tersebut?",
+                options: ["11 meter ke kanan", "5 meter ke kanan", "5 meter ke kiri", "24 meter ke kanan"],
+                answer: 1,
+                explanation: "Perpindahan = Posisi akhir - Posisi awal = (+8 m) - 3 m = +5 m (5 meter ke kanan)."
+            },
+            {
+                q: "6. Berdasarkan soal nomor 5 (8 m ke kanan lalu 3 m ke kiri), berapakah total jarak yang ditempuh kucing?",
+                options: ["5 meter", "8 meter", "11 meter", "3 meter"],
+                answer: 2,
+                explanation: "Jarak merupakan total seluruh lintasan = 8 m + 3 m = 11 meter."
+            },
+            {
+                q: "7. Alat pada kendaraan bermotor yang berfungsi mengukur kelajuan sesaat adalah...",
+                options: ["Termometer", "Speedometer", "Dinamometer", "Barometer"],
+                answer: 1,
+                explanation: "Speedometer mengukur besar kelajuan sesaat kendaraan tanpa menunjukkan arah."
+            },
+            {
+                q: "8. Sebuah sepeda menempuh jarak 100 meter dalam waktu 20 detik. Berapa kelajuan sepeda tersebut?",
+                options: ["2 m/s", "5 m/s", "20 m/s", "2.000 m/s"],
+                answer: 1,
+                explanation: "Kelajuan (v) = Jarak (s) ÷ Waktu (t) = 100 m ÷ 20 s = 5 m/s."
+            },
+            {
+                q: "9. Gerak ujung jarum jam dinding dan komidi putar termasuk contoh jenis gerak...",
+                options: ["Gerak lurus", "Gerak parabola", "Gerak melingkar", "Gerak jatuh bebas"],
+                answer: 2,
+                explanation: "Lintasan jarum jam dan komidi putar berbentuk lingkaran sehingga tergolong gerak melingkar."
+            },
+            {
+                q: "10. Ketika bola dilempar vertikal ke atas, gerak bola tersebut termasuk...",
+                options: [
+                    "GLBB diperlambat",
+                    "GLBB dipercepat",
+                    "Gerak Lurus Beraturan (GLB)",
+                    "Gerak melingkar beraturan"
+                ],
+                answer: 0,
+                explanation: "Saat dilempar ke atas, bola melawan tarikan gravitasi bumi sehingga kecepatannya berkurang (GLBB diperlambat)."
+            }
+        ];
+
+        // =========================================================================
+        // 3. DATA 10 SOAL EVALUASI AKHIR (MUDAH, SEDANG, MENANTANG)
+        // =========================================================================
+        const evalQuestions = [
+            {
+                level: "Mudah",
+                q: "1. Sifat gerak yang bergantung pada titik acuan yang dipilih disebut gerak bersifat...",
+                options: ["Mutlak", "Relatif", "Konstan", "Abadi"],
+                answer: 1
+            },
+            {
+                level: "Mudah",
+                q: "2. Besaran fisika yang memiliki nilai sekaligus arah disebut besaran vektor. Di bawah ini yang termasuk besaran vektor adalah...",
+                options: ["Jarak dan kelajuan", "Waktu dan massa", "Perpindahan dan kecepatan", "Jarak dan waktu"],
+                answer: 2
+            },
+            {
+                level: "Mudah",
+                q: "3. Satuan Internasional (SI) untuk kelajuan dan kecepatan adalah...",
+                options: ["km/jam", "m/s", "cm/detik", "mil/jam"],
+                answer: 1
+            },
+            {
+                level: "Sedang",
+                q: "4. Dimas berangkat dari rumah ke sekolah yang berjarak 500 m. Setelah pulang sekolah, Dimas kembali lagi ke rumahnya. Jarak dan perpindahan Dimas berturut-turut adalah...",
+                options: ["0 m dan 1.000 m", "1.000 m dan 0 m", "500 m dan 500 m", "1.000 m dan 500 m"],
+                answer: 1
+            },
+            {
+                level: "Sedang",
+                q: "5. Seorang pelari menempuh lintasan lurus sejauh 240 meter dalam waktu 1 menit. Kelajuan pelari tersebut adalah...",
+                options: ["240 m/s", "40 m/s", "4 m/s", "0,25 m/s"],
+                answer: 2
+            },
+            {
+                level: "Sedang",
+                q: "6. Mobil A melaju di jalan tol yang lurus dengan angka speedometer tetap menunjuk 60 km/jam. Gerak mobil A termasuk...",
+                options: ["GLBB dipercepat", "GLBB diperlambat", "Gerak Lurus Beraturan (GLB)", "Gerak parabola"],
+                answer: 2
+            },
+            {
+                level: "Sedang",
+                q: "7. Perhatikan peristiwa berikut: (1) Batu jatuh dari atap rumah, (2) Mobil direm mendekati lampu merah, (3) Kelereng menggelinding di papan menurun. Contoh GLBB dipercepat ditunjukkan oleh nomor...",
+                options: ["(1) dan (2)", "(1) dan (3)", "(2) dan (3)", "(1), (2), dan (3)"],
+                answer: 1
+            },
+            {
+                level: "Menantang",
+                q: "8. Seekor semut berjalan ke utara sejauh 6 meter, kemudian berbelok ke timur sejauh 8 meter. Besar perpindahan semut dari posisi awal ke posisi akhir adalah...",
+                options: ["14 meter", "10 meter", "2 meter", "48 meter"],
+                answer: 1
+            },
+            {
+                level: "Menantang",
+                q: "9. Sebuah motor bergerak dengan kecepatan 15 m/s. Berapa jarak yang ditempuh motor tersebut setelah melaju selama 20 detik?",
+                options: ["35 meter", "133 meter", "300 meter", "1,33 meter"],
+                answer: 2
+            },
+            {
+                level: "Menantang",
+                q: "10. Budi bersepeda dari titik A ke titik B sejauh 120 m dalam waktu 20 s, lalu berbalik arah ke titik C sejauh 40 m dalam waktu 20 s. Kecepatan rata-rata Budi adalah...",
+                options: ["4 m/s", "2 m/s", "3 m/s", "8 m/s"],
+                answer: 1
+            }
+        ];
+
+        // =========================================================================
+        // LOGIKA HALAMAN PEMBUKA & NAVIGASI UTAMA
+        // =========================================================================
+        document.getElementById("login-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("student-name").value.trim();
+            const classInput = document.getElementById("student-class").value;
+
+            if (!nameInput || !classInput) return;
+
+            studentData.name = nameInput;
+            studentData.className = classInput;
+
+            document.getElementById("display-name").textContent = studentData.name;
+            document.getElementById("display-class").textContent = "Kelas " + studentData.className;
+
+            document.getElementById("welcome-screen").classList.remove("active");
+            document.getElementById("main-app").classList.add("active");
+
+            renderMissionMap();
+            initPracticeQuiz();
+            resetSimulation();
+        });
+
+        function openSection(sectionName) {
+            document.getElementById("main-menu-grid").classList.add("hidden");
+            document.getElementById("btn-back-menu").classList.remove("hidden");
+
+            document.querySelectorAll(".sub-section").forEach(sec => sec.classList.add("hidden"));
+            document.getElementById("sec-" + sectionName).classList.remove("hidden");
+
+            if (sectionName === "simulasi") {
+                drawCanvas();
+            }
+        }
+
+        function backToMenu() {
+            document.querySelectorAll(".sub-section").forEach(sec => sec.classList.add("hidden"));
+            document.getElementById("btn-back-menu").classList.add("hidden");
+            document.getElementById("main-menu-grid").classList.remove("hidden");
+        }
+
+        // =========================================================================
+        // LOGIKA MISI MATERI PEMBELAJARAN
+        // =========================================================================
+        let activeMissionId = null;
+
+        function renderMissionMap() {
+            const container = document.getElementById("mission-selector");
+            container.innerHTML = "";
+
+            missionsData.forEach(m => {
+                const isCompleted = studentData.completedMissions.includes(m.id);
+                const isUnlocked = m.id <= studentData.unlockedMission;
+
+                const card = document.createElement("div");
+                card.className = `mission-item ${isCompleted ? "completed" : isUnlocked ? "unlocked" : "locked"}`;
+                
+                let icon = "🔒";
+                let statusLabel = "Terkunci";
+                if (isCompleted) {
+                    icon = "✅";
+                    statusLabel = "Misi Selesai";
+                } else if (isUnlocked) {
+                    icon = "🚀";
+                    statusLabel = "Terbuka - Klik untuk Belajar";
+                }
+
+                card.innerHTML = `
+                    <span class="mission-status-icon">${icon}</span>
+                    <h4>${m.title}</h4>
+                    <small>${statusLabel}</small>
+                `;
+
+                if (isUnlocked) {
+                    card.onclick = () => openMission(m.id);
+                } else {
+                    card.onclick = () => alert("Selesaikan misi sebelumnya terlebih dahulu untuk membuka misi ini!");
+                }
+
+                container.appendChild(card);
+            });
+
+            const count = studentData.completedMissions.length;
+            document.getElementById("progress-text").textContent = `${count}/6`;
+            document.getElementById("progress-bar-fill").style.width = `${(count / 6) * 100}%`;
+        }
+
+        function openMission(id) {
+            const mission = missionsData.find(m => m.id === id);
+            if (!mission) return;
+
+            activeMissionId = id;
+            document.getElementById("mission-selector").classList.add("hidden");
+            document.getElementById("mission-viewer").classList.remove("hidden");
+
+            document.getElementById("mission-badge").textContent = `Misi ${mission.id} dari 6`;
+            document.getElementById("mission-title").textContent = mission.title;
+            document.getElementById("mission-illustration").innerHTML = mission.illustration;
+            document.getElementById("mission-body").innerHTML = mission.content;
+            document.getElementById("mission-example-text").innerHTML = mission.example;
+        }
+
+        function closeMissionViewer() {
+            document.getElementById("mission-viewer").classList.add("hidden");
+            document.getElementById("mission-selector").classList.remove("hidden");
+        }
+
+        function completeCurrentMission() {
+            if (!studentData.completedMissions.includes(activeMissionId)) {
+                studentData.completedMissions.push(activeMissionId);
+            }
+            if (activeMissionId === studentData.unlockedMission && studentData.unlockedMission < 6) {
+                studentData.unlockedMission++;
+            }
+            renderMissionMap();
+            closeMissionViewer();
+        }
+
+        // =========================================================================
+        // LOGIKA SIMULASI INTERAKTIF (CANVAS FISIKA)
+        // =========================================================================
+        let simAnimFrame = null;
+        let carState = {
+            x0: 0,
+            xt: 0,
+            distance: 0,
+            displacement: 0,
+            running: false
+        };
+
+        function updateSimLabels() {
+            document.getElementById("val-speed").textContent = document.getElementById("sim-speed").value;
+            document.getElementById("val-time").textContent = document.getElementById("sim-time").value;
+        }
+
+        function resetSimulation() {
+            cancelAnimationFrame(simAnimFrame);
+            carState = { x0: 0, xt: 0, distance: 0, displacement: 0, running: false };
+            updateTelemetryUI();
+            drawCanvas();
+        }
+
+        function startSimulation() {
+            if (carState.running) return;
+            resetSimulation();
+
+            const speed = parseFloat(document.getElementById("sim-speed").value);
+            const totalTime = parseFloat(document.getElementById("sim-time").value);
+            const mode = document.getElementById("sim-mode").value;
+
+            carState.running = true;
+            const startTime = performance.now();
+            const durationMs = totalTime * 1000;
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / durationMs, 1);
+                const currentTimeSec = progress * totalTime;
+
+                if (mode === "lurus") {
+                    const d = speed * currentTimeSec;
+                    carState.xt = d;
+                    carState.distance = d;
+                    carState.displacement = d;
+                } else {
+                    const turnTime = totalTime * 0.6;
+                    if (currentTimeSec <= turnTime) {
+                        const d1 = speed * currentTimeSec;
+                        carState.xt = d1;
+                        carState.distance = d1;
+                        carState.displacement = d1;
+                    } else {
+                        const maxRight = speed * turnTime;
+                        const backDist = speed * (currentTimeSec - turnTime);
+                        carState.xt = maxRight - backDist;
+                        carState.distance = maxRight + backDist;
+                        carState.displacement = carState.xt - carState.x0;
+                    }
+                }
+
+                updateTelemetryUI();
+                drawCanvas();
+
+                if (progress < 1) {
+                    simAnimFrame = requestAnimationFrame(animate);
+                } else {
+                    carState.running = false;
+                }
+            }
+
+            simAnimFrame = requestAnimationFrame(animate);
+        }
+
+        function updateTelemetryUI() {
+            document.getElementById("tele-x0").textContent = carState.x0.toFixed(1) + " m";
+            document.getElementById("tele-xt").textContent = carState.xt.toFixed(1) + " m";
+            document.getElementById("tele-distance").textContent = carState.distance.toFixed(1) + " m";
+            document.getElementById("tele-displacement").textContent = carState.displacement.toFixed(1) + " m";
+        }
+
+        function drawCanvas() {
+            const canvas = document.getElementById("simCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#BAE6FD";
+            ctx.fillRect(0, 0, canvas.width, 150);
+            ctx.fillStyle = "#475569";
+            ctx.fillRect(0, 150, canvas.width, 70);
+
+            const startPixel = 60;
+            const scale = 2.7;
+
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "12px Nunito";
+            for (let m = 0; m <= 250; m += 25) {
+                const px = startPixel + m * scale;
+                ctx.beginPath();
+                ctx.moveTo(px, 150);
+                ctx.lineTo(px, 165);
+                ctx.stroke();
+                ctx.fillText(m + "m", px - 10, 182);
+            }
+
+            ctx.font = "28px Arial";
+            ctx.fillText("🚩", startPixel - 10, 145);
+
+            const carPixelX = startPixel + (carState.xt * scale);
+            ctx.font = "42px Arial";
+            ctx.fillText("🚗", carPixelX - 20, 145);
+        }
+
+        // =========================================================================
+        // LOGIKA LATIHAN SOAL (1 SOAL PER HALAMAN + PEMBAHASAN LANGSUNG)
+        // =========================================================================
+        let practiceIdx = 0;
+        let practiceScore = 0;
+        let practiceAnswered = false;
+
+        function initPracticeQuiz() {
+            practiceIdx = 0;
+            practiceScore = 0;
+            document.getElementById("practice-score").textContent = "0";
+            renderPracticeQuestion();
+        }
+
+        function renderPracticeQuestion() {
+            const container = document.getElementById("practice-container");
+            practiceAnswered = false;
+
+            if (practiceIdx >= practiceQuestions.length) {
+                container.innerHTML = `
+                    <div class="predicate-box">
+                        <h3>🎉 Latihan Soal Selesai!</h3>
+                        <p>Skor Latihan Kamu: <strong>${practiceScore} / 100</strong></p>
+                        <p>Kamu sudah siap melanjutkan ke <strong>Evaluasi Akhir</strong>!</p>
+                        <br>
+                        <button class="btn-secondary" onclick="initPracticeQuiz()">🔄 Ulangi Latihan</button>
+                        <button class="btn-primary" onclick="openSection('evaluasi')">🏆 Lanjut ke Evaluasi</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const qObj = practiceQuestions[practiceIdx];
+            const letters = ["A", "B", "C", "D"];
+
+            const optionsHtml = qObj.options.map((opt, idx) => `
+                <button class="option-btn" id="prac-opt-${idx}" onclick="checkPracticeAnswer(${idx})">
+                    <strong>${letters[idx]}.</strong> ${opt}
+                </button>
+            `).join("");
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <span class="badge-kurikulum">Soal Latihan ${practiceIdx + 1} dari ${practiceQuestions.length}</span>
+                    <p class="question-text">${qObj.q}</p>
+                    <div class="options-list">${optionsHtml}</div>
+                    <div id="practice-feedback" class="hidden"></div>
+                    <div style="margin-top: 18px; text-align: right;">
+                        <button id="btn-prac-next" class="btn-primary hidden" onclick="nextPracticeQuestion()">
+                            Soal Berikutnya ➡️
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkPracticeAnswer(selectedIdx) {
+            if (practiceAnswered) return;
+            practiceAnswered = true;
+
+            const qObj = practiceQuestions[practiceIdx];
+            const feedbackBox = document.getElementById("practice-feedback");
+            const allBtns = document.querySelectorAll("#practice-container .option-btn");
+
+            allBtns.forEach(btn => btn.disabled = true);
+
+            if (selectedIdx === qObj.answer) {
+                document.getElementById(`prac-opt-${selectedIdx}`).classList.add("correct");
+                practiceScore += 10;
+                document.getElementById("practice-score").textContent = practiceScore;
+                feedbackBox.className = "feedback-box feedback-correct";
+                feedbackBox.innerHTML = `<strong>✅ Hebat! Jawabanmu Benar.</strong><br>${qObj.explanation}`;
+            } else {
+                document.getElementById(`prac-opt-${selectedIdx}`).classList.add("wrong");
+                document.getElementById(`prac-opt-${qObj.answer}`).classList.add("correct");
+                feedbackBox.className = "feedback-box feedback-wrong";
+                feedbackBox.innerHTML = `<strong>❌ Kurang Tepat.</strong><br><strong>Penjelasan Jawaban Benar:</strong> ${qObj.explanation}`;
+            }
+
+            feedbackBox.classList.remove("hidden");
+            document.getElementById("btn-prac-next").classList.remove("hidden");
+        }
+
+        function nextPracticeQuestion() {
+            practiceIdx++;
+            renderPracticeQuestion();
+        }
+
+        // =========================================================================
+        // LOGIKA EVALUASI AKHIR & KIRIM KE GOOGLE SPREADSHEET
+        // =========================================================================
+        let evalIdx = 0;
+        let userEvalAnswers = [];
+        let evalStartTime = null;
+        let evalTimerInterval = null;
+
+        function startEvaluation() {
+            evalIdx = 0;
+            userEvalAnswers = new Array(evalQuestions.length).fill(null);
+            evalStartTime = Date.now();
+
+            document.getElementById("eval-intro").classList.add("hidden");
+            document.getElementById("eval-container").classList.remove("hidden");
+
+            clearInterval(evalTimerInterval);
+            evalTimerInterval = setInterval(updateEvalTimer, 1000);
+            renderEvalQuestion();
+        }
+
+        function updateEvalTimer() {
+            const diffSec = Math.floor((Date.now() - evalStartTime) / 1000);
+            const mins = String(Math.floor(diffSec / 60)).padStart(2, "0");
+            const secs = String(diffSec % 60).padStart(2, "0");
+            document.getElementById("eval-timer").textContent = `${mins}:${secs}`;
+        }
+
+        function renderEvalQuestion() {
+            const container = document.getElementById("eval-container");
+            const qObj = evalQuestions[evalIdx];
+            const letters = ["A", "B", "C", "D"];
+
+            const optionsHtml = qObj.options.map((opt, idx) => {
+                const isSelected = userEvalAnswers[evalIdx] === idx ? "selected" : "";
+                return `
+                    <button class="option-btn ${isSelected}" onclick="selectEvalOption(${idx})">
+                        <strong>${letters[idx]}.</strong> ${opt}
+                    </button>
+                `;
+            }).join("");
+
+            const isLast = evalIdx === evalQuestions.length - 1;
+
+            container.innerHTML = `
+                <div class="question-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="badge-kurikulum">Soal ${evalIdx + 1} dari ${evalQuestions.length}</span>
+                        <span class="badge-kurikulum">Tingkat: ${qObj.level}</span>
+                    </div>
+                    <p class="question-text">${qObj.q}</p>
+                    <div class="options-list">${optionsHtml}</div>
+                    <div style="margin-top: 20px; display:flex; justify-content:space-between; gap:10px;">
+                        <button class="btn-secondary" ${evalIdx === 0 ? "disabled" : ""} onclick="prevEval()">⬅️ Sebelumnya</button>
+                        ${isLast 
+                            ? `<button class="btn-primary" onclick="finishEvaluation()">🏁 Selesai & Kirim Nilai</button>` 
+                            : `<button class="btn-primary" onclick="nextEval()">Selanjutnya ➡️</button>`}
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectEvalOption(idx) {
+            userEvalAnswers[evalIdx] = idx;
+            renderEvalQuestion();
+        }
+
+        function prevEval() {
+            if (evalIdx > 0) {
+                evalIdx--;
+                renderEvalQuestion();
+            }
+        }
+
+        function nextEval() {
+            if (evalIdx < evalQuestions.length - 1) {
+                evalIdx++;
+                renderEvalQuestion();
+            }
+        }
+
+        function finishEvaluation() {
+            if (userEvalAnswers.includes(null)) {
+                const confirmSubmit = confirm("Masih ada soal yang belum dijawab. Yakin ingin mengakhiri evaluasi sekarang?");
+                if (!confirmSubmit) return;
+            }
+
+            clearInterval(evalTimerInterval);
+            const totalSec = Math.floor((Date.now() - evalStartTime) / 1000);
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            const durationText = `${mins} menit ${secs} detik`;
+
+            let correctCount = 0;
+            evalQuestions.forEach((q, i) => {
+                if (userEvalAnswers[i] === q.answer) {
+                    correctCount++;
+                }
+            });
+
+            const wrongCount = evalQuestions.length - correctCount;
+            const finalScore = correctCount * 10;
+
+            let predicate = "";
+            let feedback = "";
+            if (finalScore >= 90) {
+                predicate = "SANGAT BAIK (A) 🌟";
+                feedback = "Luar biasa! Kamu menguasai konsep gerak benda dan perhitungannya dengan sangat baik.";
+            } else if (finalScore >= 75) {
+                predicate = "BAIK (B) 👍";
+                feedback = "Bagus sekali! Pemahamanmu sudah melampaui target pembelajaran. Pertahankan ketelitianmu!";
+            } else if (finalScore >= 60) {
+                predicate = "CUKUP (C) 💪";
+                feedback = "Cukup baik. Coba eksplorasi kembali Simulasi Interaktif dan Misi Materi untuk memperdalam konsep.";
+            } else {
+                predicate = "PERLU BIMBINGAN (D) 📚";
+                feedback = "Tetap semangat! Pelajari kembali setiap Misi Materi dan berlatih di menu Latihan Soal.";
+            }
+
+            document.getElementById("report-empty").classList.add("hidden");
+            document.getElementById("report-content").classList.remove("hidden");
+
+            document.getElementById("rep-name").textContent = studentData.name;
+            document.getElementById("rep-class").textContent = studentData.className;
+            document.getElementById("rep-score").textContent = finalScore;
+            document.getElementById("rep-correct").textContent = correctCount + " Soal";
+            document.getElementById("rep-wrong").textContent = wrongCount + " Soal";
+            document.getElementById("rep-duration").textContent = durationText;
+            document.getElementById("rep-predicate").textContent = predicate;
+            document.getElementById("rep-feedback").textContent = feedback;
+
+            openSection("hasil");
+
+            const payload = {
+                tanggal: new Date().toLocaleString("id-ID"),
+                nama: studentData.name,
+                kelas: studentData.className,
+                nilai: finalScore,
+                benar: correctCount,
+                salah: wrongCount,
+                durasi: durationText
+            };
+
+            sendToGoogleSheets(payload);
+        }
+
+        function sendToGoogleSheets(dataPayload) {
+            const statusBox = document.getElementById("sync-status-box");
+            statusBox.className = "sync-status sync-loading";
+            statusBox.innerHTML = "⏳ Sedang mengirim hasil evaluasi ke Google Spreadsheet Guru...";
+
+            // Mode 1: Jika dijalankan langsung di dalam Google Apps Script Web App
+            if (typeof google !== "undefined" && google.script && google.script.run) {
+                google.script.run
+                    .withSuccessHandler(function () {
+                        statusBox.className = "sync-status sync-success";
+                        statusBox.innerHTML = "✅ Berhasil! Data nilai evaluasi telah tersimpan otomatis ke Google Spreadsheet Guru.";
+                    })
+                    .withFailureHandler(function (error) {
+                        statusBox.className = "sync-status sync-error";
+                        statusBox.innerHTML = "❌ Gagal menyimpan data: " + error.message;
+                    })
+                    .simpanNilaiSiswa(dataPayload);
+                return;
+            }
+
+            // Mode 2: Jika dijalankan dari file lokal / Netlify / GitHub Pages
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
+                statusBox.className = "sync-status sync-error";
+                statusBox.innerHTML = "⚠️ Mode Uji Coba Lokal: URL Google Apps Script belum dipasang. Nilai tampil di layar tetapi belum dikirim ke Spreadsheet.";
+                return;
+            }
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(dataPayload)
+            })
+            .then(() => {
+                statusBox.className = "sync-status sync-success";
+                statusBox.innerHTML = "✅ Berhasil! Data nilai evaluasi telah tersimpan otomatis ke Google Spreadsheet Guru.";
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                statusBox.className = "sync-status sync-error";
+                statusBox.innerHTML = "❌ Gagal mengirim data. Periksa koneksi internetmu atau tunjukkan layar rapor ini kepada Guru.";
+            });
+        }
+    </script>
+</body>
+</html>
